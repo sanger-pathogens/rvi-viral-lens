@@ -40,11 +40,11 @@ process run_aligner {
     label "time_queue_from_small"
 
     // final BAMs: --publish_bams; initial/realigned BAMs: --save_intermediate_bams
-    publishDir path: "${params.results_dir}/${meta.id}/alignment/", mode: 'copy', overwrite: true, pattern: "${meta.id}.sorted{.bam,.bam.bai}",
+    publishDir path: "${params.results_dir}/${meta.id}/reference_alignments/${meta.taxid}", mode: 'copy', overwrite: true, pattern: "${meta.id}.sorted{.bam,.bam.bai}",
         enabled: params.publish_bams
         // saveAs: { filename -> (stage == 'final' && params.publish_bams) ? filename : null }
 
-    publishDir path: "${params.results_dir}/${meta.id}/alignment/", mode: 'copy', overwrite: true, pattern: "${meta.id}.{realigned,initial}.sorted{.bam,.bam.bai}",
+    publishDir path: "${params.results_dir}/${meta.id}/reference_alignments/${meta.taxid}", mode: 'copy', overwrite: true, pattern: "${meta.id}.{realigned,initial}.sorted{.bam,.bam.bai}",
         enabled: params.save_intermediate_bams
         // saveAs: { filename -> (stage in ['initial', 'realigned'] && params.save_intermediate_bams) ? filename.replace('.sorted.', ".${stage}.sorted.") : null }
 
