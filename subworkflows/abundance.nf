@@ -5,7 +5,7 @@ include {ABUNDANCE_ESTIMATION} from '../rvi_toolbox/subworkflows/abundance_estim
 include {SCRUB_DECONTAM} from '../rvi_toolbox/subworkflows/scrub.nf'
 include {GENERATE_ABUNDANCE_REPORT} from '../workflows/GENERATE_ABUNDANCE_REPORT.nf'
 include {publish_lane_json as publish_abundance_lane_json} from '../modules/publish_lane_report.nf'
-include {publish_run_files as publish_abundance_run_files} from '../modules/publish_lite.nf'
+include {publish_perrun_files as publish_abundance_run_files} from '../modules/publish_lite.nf'
 
 workflow ABUNDANCE {
 

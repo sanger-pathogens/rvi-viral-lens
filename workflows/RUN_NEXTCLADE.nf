@@ -2,7 +2,7 @@
 
 // import workflow
 nextflow.enable.dsl = 2
-include {publish_consensus_files} from '../modules/publish_lite.nf'
+include {publish_persample_files} from '../modules/publish_lite.nf'
 include {run_nextclade; collate_nextclade_jsons} from '../modules/run_nextclade.nf'
 
 workflow RUN_NEXTCLADE {

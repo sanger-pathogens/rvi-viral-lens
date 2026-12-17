@@ -43,7 +43,7 @@ include {VIRAL_METAGRAPH_ALIGN} from '../workflows/VIRAL_METAGRAPH_ALIGN.nf'
 include {VIRAL_METAGRAPH_QUERY} from '../workflows/VIRAL_METAGRAPH_QUERY.nf'
 include {GENERATE_MAPPING_REPORT} from '../workflows/GENERATE_MAPPING_REPORT.nf'
 include {publish_lane_json as publish_mapping_lane_json} from '../modules/publish_lane_report.nf'
-include {publish_run_files as publish_mapping_run_files} from '../modules/publish_lite.nf'
+include {publish_perrun_files as publish_mapping_run_files} from '../modules/publish_lite.nf'
 
 workflow CLASSIFYING_INDEX {
     take:

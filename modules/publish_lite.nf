@@ -3,10 +3,10 @@
 // Since files can (currently) only be published via processes, these
 // dummy process acts to publsh any file we like. Two processes are
 // provided: one for publishing files with an associated meta
-// ( for per-consensus publishing), and one without (for run-level)
+// ( for per-sample publishing), and one without (for run-level)
 //
 
-process publish_consensus_files {
+process publish_persample_files {
     label "consensus_output"
 
     input:
@@ -21,7 +21,7 @@ process publish_consensus_files {
     """
 }
 
-process publish_run_files {
+process publish_perrun_files {
    label "run_output"
 
     input:

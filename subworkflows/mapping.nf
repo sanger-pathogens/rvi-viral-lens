@@ -34,8 +34,8 @@ include {GENERATE_CONSENSUS} from '../workflows/GENERATE_CONSENSUS.nf'
 include {SCOV2_SUBTYPING} from '../workflows/SCOV2_SUBTYPING.nf'
 include {GENERATE_CLASSIFICATION_REPORT} from '../workflows/GENERATE_CLASSIFICATION_REPORT.nf'
 include {RUN_NEXTCLADE} from '../workflows/RUN_NEXTCLADE.nf'
-include {publish_consensus_files as publish_aln_files; publish_consensus_files as publish_nc_files; publish_consensus_files as publish_per_sample_json} from '../modules/publish_lite.nf'
-include {publish_run_files} from '../modules/publish_lite.nf'
+include {publish_persample_files as publish_aln_files; publish_persample_files as publish_nc_files; publish_persample_files as publish_per_sample_json} from '../modules/publish_lite.nf'
+include {publish_perrun_files} from '../modules/publish_lite.nf'
 
 workflow MAPPING {
     /*
@@ -418,7 +418,7 @@ workflow MAPPING {
         publish_aln_files(aln_publish_ch)
         publish_nc_files(publish_nextclade_outputs_ch)
         publish_per_sample_json(GENERATE_CLASSIFICATION_REPORT.out.publish_seq_level_ch)
-        publish_run_files(GENERATE_CLASSIFICATION_REPORT.out.publish_run_level_summaries_ch)
+        publish_perrun_files(GENERATE_CLASSIFICATION_REPORT.out.publish_run_level_summaries_ch)
 }
 
 // The Groovy half of a rule that also exists in Python: rvi_toolbox/bin/call_metagraph_species.py's
